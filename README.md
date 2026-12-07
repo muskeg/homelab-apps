@@ -30,6 +30,7 @@ After bootstrap, commit Application manifests under `apps/`. The `homelab-apps` 
 The repository currently includes private registrations and workloads for:
 
 - Stonks at `stonks.k8s.muskegg.com`
+- Squawk at `squawk.k8s.muskegg.com`
 - Tuwunel at `matrix.muskeg.dev`
 - Authentik at `auth.k8s.muskegg.com`
 
