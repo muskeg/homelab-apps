@@ -3,3 +3,9 @@ kind: Kustomization
 namespace: squawk
 resources:
   - ingress.yaml
+configMapGenerator:
+  - name: squawk-config
+    envs:
+      - squawk.env
+generatorOptions:
+  disableNameSuffixHash: true
