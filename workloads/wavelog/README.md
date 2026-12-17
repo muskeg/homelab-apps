@@ -29,7 +29,7 @@ Both deployments use `strategy: Recreate` because `local-path` volumes are `Read
 Once the pods are running and DNS/ingress is active, open:
 
 ```
-https://wavelog.k8s.muskegg.com/install
+https://wavelog.k8s.muskegg.com/install/
 ```
 
 Use the following database settings in the web installer:
