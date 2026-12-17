@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wavelog
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: wavelog
+  template:
+    metadata:
+      labels:
+        app: wavelog
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        fsGroup: 33
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: wavelog
+          image: ghcr.io/wavelog/wavelog:3.2.6
+          env:
+            - name: CI_ENV
+              value: docker
+          ports:
+            - name: http
+              containerPort: 80
+          startupProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+          volumeMounts:
+            - name: data
+              mountPath: /var/www/html/application/config/docker
+              subPath: config
+            - name: data
+              mountPath: /var/www/html/uploads
+              subPath: uploads
+            - name: data
+              mountPath: /var/www/html/userdata
+              subPath: userdata
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: wavelog-data
