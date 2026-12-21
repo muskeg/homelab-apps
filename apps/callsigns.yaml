@@ -7,10 +7,57 @@ metadata:
     - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
-  source:
-    repoURL: https://github.com/muskeg/homelab-apps.git
-    targetRevision: main
-    path: workloads/callsigns
+  sources:
+    - repoURL: https://github.com/muskeg/canada-callsigns.git
+      targetRevision: main
+      path: deploy/kubernetes
+      kustomize:
+        namespace: callsigns
+        patches:
+          - target:
+              kind: Deployment
+              name: canada-callsigns
+            patch: |-
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: canada-callsigns
+              spec:
+                template:
+                  spec:
+                    automountServiceAccountToken: false
+                    enableServiceLinks: false
+                    securityContext:
+                      runAsNonRoot: true
+                      runAsUser: 10001
+                      runAsGroup: 10001
+                      seccompProfile:
+                        type: RuntimeDefault
+                    containers:
+                      - name: canada-callsigns
+                        imagePullPolicy: IfNotPresent
+                        startupProbe:
+                          periodSeconds: 5
+                          failureThreshold: 120
+                        readinessProbe:
+                          periodSeconds: 10
+                        livenessProbe:
+                          periodSeconds: 20
+                        resources:
+                          requests:
+                            cpu: 25m
+                            memory: 64Mi
+                          limits:
+                            memory: 256Mi
+                        securityContext:
+                          allowPrivilegeEscalation: false
+                          capabilities:
+                            drop:
+                              - ALL
+                          readOnlyRootFilesystem: true
+    - repoURL: https://github.com/muskeg/homelab-apps.git
+      targetRevision: main
+      path: workloads/callsigns
   destination:
     server: https://kubernetes.default.svc
     namespace: callsigns

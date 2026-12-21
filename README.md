@@ -68,4 +68,6 @@ spec:
       - CreateNamespace=true
 ```
 
-The workload repository owns its Kubernetes manifests and image-promotion workflow; this repository only registers it with Argo CD.
+Workload repositories can own their Kubernetes manifests and image-promotion
+workflows. Squawk and Callsigns use this repository for their ingress; Callsigns
+also applies homelab-specific namespace and security settings here.
