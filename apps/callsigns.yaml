@@ -31,6 +31,7 @@ spec:
                       runAsNonRoot: true
                       runAsUser: 10001
                       runAsGroup: 10001
+                      fsGroup: 10001
                       seccompProfile:
                         type: RuntimeDefault
                     containers:
@@ -55,6 +56,12 @@ spec:
                             drop:
                               - ALL
                           readOnlyRootFilesystem: true
+                        volumeMounts:
+                          - name: tmp
+                            mountPath: /tmp
+                    volumes:
+                      - name: tmp
+                        emptyDir: {}
     - repoURL: https://github.com/muskeg/homelab-apps.git
       targetRevision: main
       path: workloads/callsigns
