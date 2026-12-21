@@ -34,6 +34,7 @@ The repository currently includes private registrations and workloads for:
 - Tuwunel at `matrix.muskeg.dev`
 - Authentik at `auth.k8s.muskegg.com`
 - Wavelog at `wavelog.k8s.muskegg.com`
+- Canada Callsigns at `callsigns.k8s.muskegg.com`
 
 Before deploying Authentik, follow
 [`workloads/authentik/README.md`](workloads/authentik/README.md) to create the
