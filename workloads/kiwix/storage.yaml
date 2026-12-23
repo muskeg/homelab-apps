@@ -17,7 +17,7 @@ spec:
     - retrans=2
   nfs:
     server: hokan.home.muskegg.com
-    path: /kiwix
+    path: /mnt/naspool/kiwix
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
