@@ -26,6 +26,16 @@ spec:
                   spec:
                     automountServiceAccountToken: false
                     enableServiceLinks: false
+          - target:
+              kind: PersistentVolumeClaim
+              name: checkin-data
+            patch: |-
+              apiVersion: v1
+              kind: PersistentVolumeClaim
+              metadata:
+                name: checkin-data
+              spec:
+                storageClassName: local-path
     - repoURL: https://github.com/muskeg/homelab-apps.git
       targetRevision: main
       path: workloads/checkin
