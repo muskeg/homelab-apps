@@ -1,0 +1,47 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: checkin
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/muskeg/checkin.git
+      targetRevision: main
+      path: deploy/kubernetes
+      kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: checkin
+            patch: |-
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: checkin
+              spec:
+                template:
+                  spec:
+                    automountServiceAccountToken: false
+                    enableServiceLinks: false
+    - repoURL: https://github.com/muskeg/homelab-apps.git
+      targetRevision: main
+      path: workloads/checkin
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: checkin
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - SkipDryRunOnMissingResource=true
+    retry:
+      limit: 10
+      backoff:
+        duration: 30s
+        factor: 2
+        maxDuration: 10m
